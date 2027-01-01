@@ -1,0 +1,14 @@
+# Local demo assets and fitted model generated from StatsBomb Open Data
+/app/matches.json
+/app/story.json
+/app/model.js
+/Play NextPass.html
+/Record NextPass.html
+/studio/
+*.zip
+*.mp4
+*.webm
+__pycache__/
+*.pyc
+.venv/
+

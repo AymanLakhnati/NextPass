@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NextPass • Read the game</title>
+<style>
+@font-face{font-family:display;src:url(display.ttf)}
+@font-face{font-family:main;src:url(normal.ttf)}
+@font-face{font-family:strongface;src:url(bold.ttf)}
+*{box-sizing:border-box}body{--mint:#89f8c1;--dim:#a0b6c4;--amber:#ffd066;background:#08131e;color:#f6f8f5;font:17px main,Arial,sans-serif;margin:0}
+main{width:min(94%,1440px,159vh);margin:auto}header,.row,footer,.legend,.scores,.actions{display:flex;align-items:center;gap:16px}
+header,footer,.row{justify-content:space-between}header{height:83px;border-bottom:1px solid #273743}
+.brand{font:36px display;letter-spacing:-1px}.brand em{font-style:normal;color:var(--mint)}
+button,select{font:16px strongface;color:inherit;cursor:pointer;background:#162635;border:1px solid #304353;padding:12px 16px;border-radius:8px;transition:background .15s}
+button:hover,select:hover{background:#284153}button:focus-visible,select:focus-visible{outline:3px solid var(--amber)}
+.primary{background:var(--mint);border:none;color:#07141e;font-size:18px;padding:16px}.primary:hover{background:#bcffde}
+.kicker{font:14px strongface;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim)}.kicker.light,.light{color:var(--mint)}.amber{color:var(--amber)}
+.scores{gap:26px;margin-left:auto;font:18px strongface}.scores span{margin-left:6px}.row{margin:22px 0 15px}
+h1,h2,p{margin:0}h1{font:clamp(34px,4vw,60px)/1.05 display;text-transform:uppercase}h2{font:clamp(35px,3.2vw,52px)/1 display;text-transform:uppercase;text-wrap:balance}
+#stamp{color:var(--amber);font:21px strongface;margin-left:16px;white-space:nowrap}#matchline{display:flex;align-items:center}
+.layout{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(320px,1fr);gap:24px}
+canvas{display:block;width:100%;border-radius:13px;box-shadow:0 0 0 1px #27433e;touch-action:manipulation}
+aside{display:flex;flex-direction:column;padding:clamp(18px,2vw,33px);border-radius:14px;background:#101f2d;gap:15px}
+p{color:var(--dim);line-height:1.36}.legend{padding-top:16px;color:var(--dim);font-size:15px;gap:20px;flex-wrap:wrap}
+.dot{display:inline-block;margin-right:7px;width:11px;height:11px;border-radius:50%;background:#e82843}.white{background:#fff}.ball{background:#e82843;outline:2px solid var(--amber)}
+#controls{display:grid;gap:10px;margin-top:auto}.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.choices button{font:22px strongface;padding:10px 2px}.choices button:hover,.choices .focus{background:#bc203a}
+.rank{display:flex;gap:13px;align-items:center;margin:8px 0;font:17px strongface}.rank b{width:44px;text-align:right}.rank i{flex:1;background:#213644;border-radius:3px;overflow:hidden}
+.rank i span{display:block;height:7px;background:currentColor}.rank small{min-width:50px;font:14px main;text-align:right}
+#ranks{color:#b8cad1}#ranks:empty{display:none}.result{color:var(--amber)}.audit{font-size:15px}
+footer{margin:25px 0;border-top:1px solid #263742;padding:18px 0;color:var(--dim);font-size:15px;flex-wrap:wrap}
+footer img{width:120px;background:white;border-radius:4px;padding:6px;vertical-align:middle;margin-left:8px}
+dialog{background:#122332;color:#fbfffa;max-width:min(92%,690px);padding:30px;border:1px solid #385467;border-radius:18px}
+dialog::backdrop{background:#06111dd9}dialog p{margin-bottom:14px}dialog a{color:var(--mint)}dialog .row{margin-top:0}
+strong{font-family:strongface;color:#fff}#credit{flex:1}#ticket{display:flex;align-items:center;gap:16px}
+@media(max-width:1100px),(max-height:820px){main{width:94%}header{height:65px}aside{gap:11px;padding:20px}footer{margin-top:16px}.row{margin:15px 0}.layout{gap:16px}p{font-size:16px}.legend{gap:13px}h1{font-size:42px}}
+@media(max-width:860px){main{width:94%}.layout{display:block}.legend{margin-bottom:17px;font-size:13px}header,.scores,.actions{gap:8px}.brand{font-size:28px}.scores{font-size:15px}button,select{font-size:14px;padding:10px}.row{flex-wrap:wrap;gap:10px}#matchline h1{font-size:35px}.kicker{font-size:12px}#stamp{font-size:17px}#ticket{gap:7px}#report{font-size:13px}footer{display:block}footer div{margin:8px 0}aside{padding:17px}h2{font-size:35px}#byline{display:none}}
+@media(min-width:1000px) and (max-height:820px){main{width:min(94%,145vh)} header{height:54px}.row{margin:10px 0} footer{margin-top:8px;padding:8px 0} .legend{padding-top:9px;font-size:14px} .layout{grid-template-columns:minmax(0,2.18fr) minmax(320px,1fr)}aside{gap:8px;padding:17px}h2{font-size:35px}.primary{padding:13px} } </style></head>
+<body><main>
+<header><div class="brand">NEXT<em>PASS</em></div><div class="scores"><div>You<span id="mine">0</span></div><div class="light">AI<span id="theirs">0</span></div></div><button id="report">Model report</button></header>
+<section class="row"><div><div id="meta" class="kicker light"></div><div id="matchline"><h1 id="fixture"></h1><span id="stamp"></span></div></div>
+<div id="ticket"><select id="set" aria-label="Select series"><option value="demo">Featured plays</option><option value="all">Random five</option></select><button id="restart">Restart ↻</button></div></section>
+<section class="layout"><div><canvas width="1080" height="702" id="field" aria-label="Pass map. Morocco attack to the right. Choose any red letter on the pitch or with the buttons."></canvas>
+<div class="legend"><span><i class="dot ball"></i>Passer</span><span><i class="dot"></i>Morocco</span><span><i class="dot white"></i>Opponent</span><span id="key">Hatching outside camera view</span></div></div>
+<aside><div class="kicker light" id="tag"></div><h2 id="title" aria-live="polite"></h2><p id="hint"></p><div id="ranks"></div><p class="audit" id="notes"></p><div id="controls"></div></aside></section>
+<footer><div id="credit">Ayman Lakhnati <span id="byline"> / Applied AI</span></div><div id="count"></div><div>Data from <img alt="StatsBomb" src="statsbomb.png" id="logo"></div></footer>
+</main>
+<dialog id="about"><div class="row"><h2>Model report</h2><button id="close">Close</button></div><div id="method"></div><a href="https://github.com/hudl/open-data" target="_blank" rel="noopener">StatsBomb Open Data ↗</a></dialog>
+<script src="model.js"></script><script src="field.js"></script>
+<script>/*DATA*/</script>
+<script src="game.js"></script>
+</body></html>
+
+
+
